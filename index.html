@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=big5">
+    <title>Commission Estimating</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Commission Estimating</h2>
+        
+        <div class="recovery-section">
+            <label>Recover Code (Press Enter):</label>
+            <input type="text" id="recoverInput" placeholder="Type 4-digit & Enter" maxlength="4" onkeydown="handleEnter(event)">
+        </div>
+
+        <hr>
+
+        <div class="input-group">
+            <label>Clothes variants (0-2):</label>
+            <div class="btn-group" id="groupA">
+                <button type="button" class="active" onclick="setVal('A', 0)">0</button>
+                <button type="button" onclick="setVal('A', 1)">1</button>
+                <button type="button" onclick="setVal('A', 2)">2</button>
+            </div>
+            <input type="hidden" id="inputA" value="0">
+        </div>
+
+        <div class="input-group">
+            <label>Belly variants (max to 10):</label>
+            <input type="number" id="idB" min="0" max="10" value="0" oninput="calculate()">
+        </div>
+
+        <div class="input-group">
+            <label>Breasts milk variants (0-2):</label>
+            <div class="btn-group" id="groupC">
+                <button type="button" class="active" onclick="setVal('C', 0)">0</button>
+                <button type="button" onclick="setVal('C', 1)">1</button>
+                <button type="button" onclick="setVal('C', 2)">2</button>
+            </div>
+            <input type="hidden" id="inputC" value="0">
+        </div>
+
+        <div class="input-group">
+            <label>Background or not:</label>
+            <div class="btn-group" id="groupD">
+                <button type="button" class="active" onclick="setVal('D', 0)">NO</button>
+                <button type="button" onclick="setVal('D', 1)">YES</button>
+            </div>
+            <input type="hidden" id="inputD" value="0">
+        </div>
+
+        <hr>
+
+        <div class="result-section">
+            <p>Based Price: <strong>5000jpy</strong></p>
+            <p>Total Price: <span id="totalPrice" class="total-price">5000jpy</span></p>
+            <div class="code-box">
+                <p>Order Code (CBBB):</p>
+                <strong id="orderCode">0000</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 監聽 Enter 鍵
+        function handleEnter(event) {
+            if (event.key === "Enter") {
+                recoverOrder();
+            }
+        }
+
+        // 修改數值並更新 UI
+        function setVal(type, val) {
+            document.getElementById('input' + type).value = val;
+            const buttons = document.querySelectorAll('#group' + type + ' button');
+            buttons.forEach((btn, index) => {
+                if (index == val) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            calculate();
+        }
+
+        // 計算費用邏輯
+        function calculate() {
+            const basePrice = 5000;
+            const aCount = parseInt(document.getElementById('inputA').value) || 0;
+            const bCount = parseInt(document.getElementById('idB').value) || 0;
+            const cCount = parseInt(document.getElementById('inputC').value) || 0;
+            const dState = parseInt(document.getElementById('inputD').value) || 0;
+
+            let costA = aCount * 1000;
+            let costB = (bCount <= 4) ? (bCount * 500) : (4 * 500 + (bCount - 4) * 1000);
+            let costC = cCount * 500;
+            let costD = dState * 3000;
+
+            const total = basePrice + costA + costB + costC + costD;
+            document.getElementById('totalPrice').innerText = "$" + total;
+
+            // 生成單碼
+            const hexB = bCount.toString(16).toUpperCase();
+            document.getElementById('orderCode').innerText = "" + aCount + hexB + cCount + dState;
+        }
+
+        // 解析單碼還原訂單
+        function recoverOrder() {
+            const code = document.getElementById('recoverInput').value.trim();
+            if (code.length === 4) {
+                const valA = parseInt(code[0]) || 0;
+                const valB = parseInt(code[1], 16) || 0; 
+                const valC = parseInt(code[2]) || 0;
+                const valD = parseInt(code[3]) || 0;
+
+                // 更新畫面數值
+                setVal('A', Math.min(valA, 2));
+                document.getElementById('idB').value = Math.min(valB, 10);
+                setVal('C', Math.min(valC, 2));
+                setVal('D', Math.min(valD, 1));
+                
+                // 強制執行一次計算
+                calculate();
+                
+                // 可選：還原後清空輸入框或反白
+                document.getElementById('recoverInput').select();
+            } else {
+                alert("Please enter a valid 4-digit code.");
+            }
+        }
+    </script>
+</body>
+</html>

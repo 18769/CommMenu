@@ -1,0 +1,108 @@
+body {
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 340px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+}
+
+.recovery-section {
+    background: #eef2f7;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.recovery-section input {
+    width: 80%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #4a5568;
+}
+
+.btn-group {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-group button {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn-group button.active {
+    background: #4a90e2;
+    color: white;
+    border-color: #357abd;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.result-section {
+    background: #fffaf0;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #feebc8;
+}
+
+.total-price {
+    font-size: 1.6rem;
+    color: #dd6b20;
+    font-weight: bold;
+    float: right;
+}
+
+.code-box {
+    margin-top: 15px;
+    background: #1a202c;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+#orderCode {
+    font-size: 1.8rem;
+    color: #68d391;
+    letter-spacing: 4px;
+}
